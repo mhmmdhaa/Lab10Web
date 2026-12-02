@@ -60,9 +60,7 @@ lab10_php_oop/
     └── sidebar.php
 ```
 
-```markdown
 ![Struktur Direktori Modular](screenshoots/foto6.png)
-```
 
 ## 5. Daftar Rute Aplikasi
 | URL Rewrite | File Modul Target | Keterangan |
@@ -82,53 +80,39 @@ lab10_php_oop/
 ### 6.1 Praktik Class Mobil (`mobil.php`)
 Implementasi dasar OOP pada PHP menggunakan `class Mobil` dengan *property* `private` (`$warna`, `$merk`, `$harga`), `__construct()`, serta *method* `gantiWarna()` dan `tampilkanInfo()`. Perubahan warna pada objek `$mobilA` tidak memengaruhi objek `$mobilB`.
 
-```markdown
 ![Praktik Class Mobil](screenshoots/foto1.png)
-```
 
 ### 6.2 Latihan 1: Class Mahasiswa (`mahasiswa.php`)
 Membuat `class Mahasiswa` dengan tiga *property* (`$nim`, `$nama`, `$programStudi`), *constructor*, dan *method* `ubahProgramStudi()` serta `tampilkanData()`. Pengujian pada tiga objek membuktikan setiap *instance* bersifat independen.
 
-```markdown
 ![Latihan 1 Class Mahasiswa](screenshoots/foto2.png)
-```
 
 ### 6.3 Membangun Class Form (`form_input.php` & `class/Form.php`)
 Class library `Form` membangkitkan berbagai elemen input HTML (`text`, `date`, `password`, `radio`, `select`, `checkbox`, `textarea`) secara dinamis melalui `addField()` dan `displayForm()`, lengkap dengan validasi `required`, nilai *default*, serta *escaping* HTML (`htmlspecialchars`) pada output `POST`.
 
-```markdown
 ![Tampilan Form Input Mahasiswa](screenshoots/foto3.png)
 
 ![Hasil Submit Form dengan Escaping HTML](screenshoots/foto4.png)
-```
 
 ### 6.4 Koneksi Database (`latihan3_db.php` & `class/Database.php`)
 Class library `Database` membaca kredensial dari `config.php` dan menjalankan operasi baca, tambah (`insertUser`), serta hapus (`deleteUser`) menggunakan *prepared statement* (`prepare()`, `bind_param()`, `execute()`) untuk mencegah *SQL Injection*.
 
-```markdown
 ![Pengujian Koneksi dan CRUD Database](screenshoots/foto5.png)
-```
 
 ### 6.5 Template Layout (`template/`)
 Komponen antarmuka dipecah menjadi `template/header.php`, `template/sidebar.php`, dan `template/footer.php` agar kerangka halaman konsisten di seluruh modul tanpa duplikasi kode HTML.
 
-```markdown
 ![Template Layout Modular](screenshoots/foto7.png)
-```
 
 ### 6.6 Pengamanan Rute dan Pengaksesan Panel Admin (`.htaccess` & `index.php`)
 File `.htaccess` mengalihkan permintaan URL bersih tanpa `index.php` ke *Front Controller* (`index.php`), yang kemudian mencocokkan segmen rute terhadap daftar *whitelist* `$routes`. Akses ke rute ilegal seperti `/lab10_php_oop/admin/rahasia` ditolak dengan kode status HTTP `404`.
 
-```markdown
 ![Pengamanan Rute dan Pengaksesan Panel Admin](screenshoots/foto8.png)
-```
 
 ### 6.7 Hasil Pengujian CRUD (`module/artikel/` & `module/kategori/`)
 Seluruh operasi CRUD terintegrasi penuh antara `Form.php`, `Database.php`, sistem *template*, dan *routing* modular dengan URL bersih `/lab10_php_oop/artikel/index`.
 
-```markdown
 ![Hasil Pengujian CRUD Modular](screenshoots/foto9.png)
-```
 
 ## 7. Kendala dan Solusi
 - **Kendala 1 (`Unknown database 'latihan_oop'` saat pertama kali menguji koneksi):** Muncul ketika `latihan3_db.php` dijalankan sebelum database dibuat di server MySQL Laragon.  
