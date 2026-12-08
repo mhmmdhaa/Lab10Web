@@ -98,53 +98,39 @@ lab10_php_oop/
 ### 6.1 Praktik Class Mobil (`mobil.php`)
 Implementasi dasar OOP pada PHP menggunakan `class Mobil` dengan *property* `private` (`$warna`, `$merk`, `$harga`), `__construct()`, serta *method* `gantiWarna()` dan `tampilkanInfo()`. Perubahan warna pada objek `$mobilA` tidak memengaruhi objek `$mobilB`.
 
-```markdown
 ![Praktik Class Mobil](screenshoots/foto1.png)
-```
 
 ### 6.2 Latihan 1: Class Mahasiswa (`mahasiswa.php`)
 Membuat `class Mahasiswa` dengan tiga *property* (`$nim`, `$nama`, `$programStudi`), *constructor*, dan *method* `ubahProgramStudi()` serta `tampilkanData()`. Pengujian pada tiga objek membuktikan setiap *instance* bersifat independen.
 
-```markdown
 ![Latihan 1 Class Mahasiswa](screenshoots/foto2.png)
-```
 
 ### 6.3 Membangun Class Form (`form_input.php` & `class/Form.php`)
 Class library `Form` membangkitkan berbagai elemen input HTML (`text`, `date`, `password`, `radio`, `select`, `checkbox`, `textarea`) secara dinamis melalui `addField()` dan `displayForm()`, lengkap dengan validasi `required`, nilai *default*, serta *escaping* HTML (`htmlspecialchars`) pada output `POST`.
 
-```markdown
 ![Tampilan Form Input Mahasiswa](screenshoots/foto3.png)
 
 ![Hasil Submit Form dengan Escaping HTML](screenshoots/foto4.png)
-```
 
 ### 6.4 Koneksi Database (`latihan3_db.php` & `class/Database.php`)
 Class library `Database` membaca kredensial dari `config.php` dan menjalankan operasi baca, tambah (`insertUser`), serta hapus (`deleteUser`) menggunakan *prepared statement* (`prepare()`, `bind_param()`, `execute()`) untuk mencegah *SQL Injection*.
 
-```markdown
 ![Pengujian Koneksi dan CRUD Database](screenshoots/foto5.png)
-```
 
 ### 6.5 Template Layout (`template/`)
 Komponen antarmuka dipecah menjadi `template/header.php`, `template/sidebar.php`, dan `template/footer.php` agar kerangka halaman konsisten di seluruh modul tanpa duplikasi kode HTML.
 
-```markdown
 ![Template Layout Modular](screenshoots/foto7.png)
-```
 
 ### 6.6 Pengamanan Rute dan Pengaksesan Panel Admin (`.htaccess` & `index.php`)
 File `.htaccess` mengalihkan permintaan URL bersih tanpa `index.php` ke *Front Controller* (`index.php`), yang kemudian mencocokkan segmen rute terhadap daftar *whitelist* `$routes`. Akses ke rute ilegal seperti `/lab10_php_oop/admin/rahasia` ditolak dengan kode status HTTP `404`.
 
-```markdown
 ![Pengamanan Rute dan Pengaksesan Panel Admin](screenshoots/foto8.png)
-```
 
 ### 6.7 Hasil Pengujian CRUD (`module/artikel/` & `module/kategori/`)
 Seluruh operasi CRUD terintegrasi penuh antara `Form.php`, `Database.php`, sistem *template*, dan *routing* modular dengan URL bersih `/lab10_php_oop/artikel/index`.
 
-```markdown
 ![Hasil Pengujian CRUD Modular](screenshoots/foto9.png)
-```
 
 ## 7. Kendala dan Solusi
 - **Kendala 1 (`Unknown database 'latihan_oop'` saat pertama kali menguji koneksi):** Muncul ketika `latihan3_db.php` dijalankan sebelum database dibuat di server MySQL Laragon.  
@@ -178,28 +164,21 @@ ALTER TABLE users ADD UNIQUE (email);
 ### 9.1 Persiapan Database (`users`)
 Menjalankan query `ALTER TABLE users` pada phpMyAdmin untuk menambahkan kolom `password_hash`, `role`, dan indeks `UNIQUE` pada `email`.
 
-```markdown
 ![Persiapan Database Praktikum 11](screenshoots/foto10.png)
-```
 
 ### 9.2 Tambahan Method pada `class/Database.php`
 Menambahkan method `findUserByEmail($email)` dan `registerUser($nama, $email, $passwordHash)` menggunakan *prepared statement*.
 
-```markdown
 ![Tambahan Method Database.php](screenshoots/foto11.png)
-```
 
 ### 9.3 Pembuatan Class `Auth.php`
 Membuat `class/Auth.php` berisi method `check()`, `user()`, `requireLogin()`, dan `requireRole($role)` untuk pengecekan sesi dan pembatasan hak akses di sisi server.
 
-```markdown
 ![Menambahkan Auth pada Class](screenshoots/foto12.png)
-```
 
 ### 9.4 Halaman Registrasi & Validasi Input
 Pengujian halaman autentikasi serta validasi saat registrasi (data kosong, format email salah, password kurang dari 8 karakter, dan email sudah terdaftar):
 
-```markdown
 ![Halaman Login](screenshoots/foto13.png)
 
 ![Submit Data Kosong](screenshoots/foto14.png)
@@ -209,29 +188,24 @@ Pengujian halaman autentikasi serta validasi saat registrasi (data kosong, forma
 ![Submit Password Kurang dari 8 Karakter](screenshoots/foto16.png)
 
 ![Submit Email Sudah Terdaftar](screenshoots/foto17.png)
-```
 
 ### 9.5 Pengujian Login, Dashboard, dan Ketahanan Sesi (`F5`)
 Pengujian penolakan password salah dengan pesan umum, keberhasilan login menuju `/dashboard/index`, serta ketahanan sesi saat halaman di-refresh (`F5`):
 
-```markdown
 ![Login Password Tidak Sesuai](screenshoots/foto18.png)
 
 ![Login Berhasil dan Dashboard](screenshoots/foto19.png)
 
 ![Refresh F5 Halaman Dashboard](screenshoots/foto20.png)
-```
 
 ### 9.6 Pengujian Logout, Rute Tidak Terdaftar (`404`), dan Hak Akses Role (`403`)
 Pengujian penghapusan sesi saat logout (redirect ke login jika akses `/dashboard/index`), penolakan rute tak terdaftar (`404`), serta penolakan akses `/admin/kelola` untuk akun role `user` (`403`):
 
-```markdown
 ![Logout dan Redirect ke Login](screenshoots/foto21.png)
 
 ![Mengakses Artikel Tidak Terdaftar 404](screenshoots/foto22.png)
 
 ![Pengaksesan Dashboard Admin Sebagai User 403](screenshoots/foto23.png)
-```
 
 ## 10. Kendala dan Solusi Praktikum 11
 - **Kendala 4 (`Warning: session_start(): Cannot send session cookie - headers already sent`):** Terjadi apabila `session_start()` dipanggil setelah template `header.php` menghasilkan output HTML.  
