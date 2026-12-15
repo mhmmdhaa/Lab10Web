@@ -39,6 +39,11 @@ lab10_php_oop/
 ├── latihan3_db.php
 ├── pengayaan_produk.php
 ├── README.md
+├── api/
+│   └── artikel.php
+├── assets/
+│   └── js/
+│       └── artikel-api.js
 ├── class/
 │   ├── Auth.php
 │   ├── Database.php
@@ -47,6 +52,7 @@ lab10_php_oop/
 │   ├── admin/
 │   │   └── kelola.php
 │   ├── artikel/
+│   │   ├── api-demo.php
 │   │   ├── index.php
 │   │   ├── tambah.php
 │   │   ├── ubah.php
