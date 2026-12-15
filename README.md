@@ -70,7 +70,7 @@ lab10_php_oop/
     └── sidebar.php
 ```
 
-```markdown
+
 ![Struktur Direktori Modular](screenshoots/foto6.png)
 ```
 
@@ -98,21 +98,21 @@ lab10_php_oop/
 ### 6.1 Praktik Class Mobil (`mobil.php`)
 Implementasi dasar OOP pada PHP menggunakan `class Mobil` dengan *property* `private` (`$warna`, `$merk`, `$harga`), `__construct()`, serta *method* `gantiWarna()` dan `tampilkanInfo()`. Perubahan warna pada objek `$mobilA` tidak memengaruhi objek `$mobilB`.
 
-```markdown
+
 ![Praktik Class Mobil](screenshoots/foto1.png)
 ```
 
 ### 6.2 Latihan 1: Class Mahasiswa (`mahasiswa.php`)
 Membuat `class Mahasiswa` dengan tiga *property* (`$nim`, `$nama`, `$programStudi`), *constructor*, dan *method* `ubahProgramStudi()` serta `tampilkanData()`. Pengujian pada tiga objek membuktikan setiap *instance* bersifat independen.
 
-```markdown
+
 ![Latihan 1 Class Mahasiswa](screenshoots/foto2.png)
 ```
 
 ### 6.3 Membangun Class Form (`form_input.php` & `class/Form.php`)
 Class library `Form` membangkitkan berbagai elemen input HTML (`text`, `date`, `password`, `radio`, `select`, `checkbox`, `textarea`) secara dinamis melalui `addField()` dan `displayForm()`, lengkap dengan validasi `required`, nilai *default*, serta *escaping* HTML (`htmlspecialchars`) pada output `POST`.
 
-```markdown
+
 ![Tampilan Form Input Mahasiswa](screenshoots/foto3.png)
 
 ![Hasil Submit Form dengan Escaping HTML](screenshoots/foto4.png)
@@ -121,31 +121,30 @@ Class library `Form` membangkitkan berbagai elemen input HTML (`text`, `date`, `
 ### 6.4 Koneksi Database (`latihan3_db.php` & `class/Database.php`)
 Class library `Database` membaca kredensial dari `config.php` dan menjalankan operasi baca, tambah (`insertUser`), serta hapus (`deleteUser`) menggunakan *prepared statement* (`prepare()`, `bind_param()`, `execute()`) untuk mencegah *SQL Injection*.
 
-```markdown
+
 ![Pengujian Koneksi dan CRUD Database](screenshoots/foto5.png)
 ```
 
 ### 6.5 Template Layout (`template/`)
 Komponen antarmuka dipecah menjadi `template/header.php`, `template/sidebar.php`, dan `template/footer.php` agar kerangka halaman konsisten di seluruh modul tanpa duplikasi kode HTML.
 
-```markdown
+
 ![Template Layout Modular](screenshoots/foto7.png)
 ```
 
 ### 6.6 Pengamanan Rute dan Pengaksesan Panel Admin (`.htaccess` & `index.php`)
 File `.htaccess` mengalihkan permintaan URL bersih tanpa `index.php` ke *Front Controller* (`index.php`), yang kemudian mencocokkan segmen rute terhadap daftar *whitelist* `$routes`. Akses ke rute ilegal seperti `/lab10_php_oop/admin/rahasia` ditolak dengan kode status HTTP `404`.
 
-```markdown
+
 ![Pengamanan Rute dan Pengaksesan Panel Admin](screenshoots/foto8.png)
 ```
 
 ### 6.7 Hasil Pengujian CRUD (`module/artikel/` & `module/kategori/`)
 Seluruh operasi CRUD terintegrasi penuh antara `Form.php`, `Database.php`, sistem *template*, dan *routing* modular dengan URL bersih `/lab10_php_oop/artikel/index`.
 
-```markdown
+
 ![Hasil Pengujian CRUD Modular](screenshoots/foto9.png)
 ```
-
 ## 7. Kendala dan Solusi
 - **Kendala 1 (`Unknown database 'latihan_oop'` saat pertama kali menguji koneksi):** Muncul ketika `latihan3_db.php` dijalankan sebelum database dibuat di server MySQL Laragon.  
   **Solusi:** Menjalankan skrip `database.sql` melalui phpMyAdmin / HeidiSQL untuk membuat database `latihan_oop` beserta seluruh tabel awal (`users`, `kategori`, dan `artikel`).
@@ -178,28 +177,28 @@ ALTER TABLE users ADD UNIQUE (email);
 ### 9.1 Persiapan Database (`users`)
 Menjalankan query `ALTER TABLE users` pada phpMyAdmin untuk menambahkan kolom `password_hash`, `role`, dan indeks `UNIQUE` pada `email`.
 
-```markdown
+
 ![Persiapan Database Praktikum 11](screenshoots/foto10.png)
 ```
 
 ### 9.2 Tambahan Method pada `class/Database.php`
 Menambahkan method `findUserByEmail($email)` dan `registerUser($nama, $email, $passwordHash)` menggunakan *prepared statement*.
 
-```markdown
+
 ![Tambahan Method Database.php](screenshoots/foto11.png)
 ```
 
 ### 9.3 Pembuatan Class `Auth.php`
 Membuat `class/Auth.php` berisi method `check()`, `user()`, `requireLogin()`, dan `requireRole($role)` untuk pengecekan sesi dan pembatasan hak akses di sisi server.
 
-```markdown
+
 ![Menambahkan Auth pada Class](screenshoots/foto12.png)
 ```
 
 ### 9.4 Halaman Registrasi & Validasi Input
 Pengujian halaman autentikasi serta validasi saat registrasi (data kosong, format email salah, password kurang dari 8 karakter, dan email sudah terdaftar):
 
-```markdown
+
 ![Halaman Login](screenshoots/foto13.png)
 
 ![Submit Data Kosong](screenshoots/foto14.png)
@@ -214,7 +213,7 @@ Pengujian halaman autentikasi serta validasi saat registrasi (data kosong, forma
 ### 9.5 Pengujian Login, Dashboard, dan Ketahanan Sesi (`F5`)
 Pengujian penolakan password salah dengan pesan umum, keberhasilan login menuju `/dashboard/index`, serta ketahanan sesi saat halaman di-refresh (`F5`):
 
-```markdown
+
 ![Login Password Tidak Sesuai](screenshoots/foto18.png)
 
 ![Login Berhasil dan Dashboard](screenshoots/foto19.png)
@@ -225,7 +224,7 @@ Pengujian penolakan password salah dengan pesan umum, keberhasilan login menuju 
 ### 9.6 Pengujian Logout, Rute Tidak Terdaftar (`404`), dan Hak Akses Role (`403`)
 Pengujian penghapusan sesi saat logout (redirect ke login jika akses `/dashboard/index`), penolakan rute tak terdaftar (`404`), serta penolakan akses `/admin/kelola` untuk akun role `user` (`403`):
 
-```markdown
+
 ![Logout dan Redirect ke Login](screenshoots/foto21.png)
 
 ![Mengakses Artikel Tidak Terdaftar 404](screenshoots/foto22.png)
@@ -238,3 +237,61 @@ Pengujian penghapusan sesi saat logout (redirect ke login jika akses `/dashboard
   **Solusi:** Meletakkan pemanggilan `session_start();` di baris paling awal pada `index.php` sebelum pemanggilan `require_once` dan `template/header.php`.
 - **Kendala 5 (Akses autentikasi dan halaman admin menghasilkan `404 Not Found` atau `403 Forbidden`):** Terjadi karena perbedaan nama folder proyek (`/Lab10Web/` vs `/lab10_php_oop/`) pada *redirect*, rute baru belum masuk *whitelist*, atau kolom `role` di database masih bernilai `'user'`.  
   **Solusi:** Menyesuaikan seluruh URL *redirect* menjadi `/lab10_php_oop/`, mendaftarkan semua rute baru ke array `$routes` di `index.php`, dan memperbarui role akun admin di database melalui query `UPDATE users SET role = 'admin'`.
+
+  ---
+
+# Tambahan Praktikum 12: Integrasi REST API, JSON, dan Fetch/AJAX
+
+## 11. Spesifikasi Endpoint REST API (`api/artikel.php`)
+Endpoint REST API mengembalikan respons JSON murni dengan header `Content-Type: application/json; charset=utf-8` tanpa tercampur *template* HTML.
+
+| HTTP Method | URL Endpoint | Autentikasi | Status Code | Keterangan |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/lab10_php_oop/api/artikel.php` | Publik | `200 OK` | Mengambil seluruh daftar artikel dalam format JSON |
+| `POST` | `/lab10_php_oop/api/artikel.php` | Wajib Login | `201 Created` / `400` / `401` | Menambahkan artikel baru dari payload JSON |
+| `PUT` / `PATCH` | `/lab10_php_oop/api/artikel.php?id={id}` | Wajib Login | `200 OK` / `400` / `401` | Memperbarui data artikel berdasarkan ID |
+| `DELETE` | `/lab10_php_oop/api/artikel.php?id={id}` | Wajib Login | `200 OK` / `400` / `401` | Menghapus artikel berdasarkan ID |
+
+## 12. Dokumentasi Hasil Praktikum 12
+
+### 12.1 Endpoint JSON (`GET /api/artikel.php`)
+Pengujian akses langsung ke endpoint `http://localhost/lab10_php_oop/api/artikel.php` menghasilkan output JSON valid berisi daftar artikel dari database tanpa elemen HTML.
+
+![Endpoint JSON GET](screenshoots/foto24.png)
+
+### 12.2 Fetch GET & Tampilan Data (`/artikel/api-demo`)
+Halaman `module/artikel/api-demo.php` memuat data artikel secara asinkron menggunakan Fetch API (`assets/js/artikel-api.js`) dan merendernya ke DOM menggunakan `textContent` untuk mencegah XSS.
+
+![Fetch GET dan Tampilan Data](screenshoots/foto25.png)
+
+### 12.3 Uji POST Tanpa Login (`401 Unauthorized`)
+Pengiriman request `POST` sebelum login ditolak oleh server dengan HTTP status `401 Unauthorized` beserta pesan JSON `Unauthorized: Silakan login terlebih dahulu`.
+
+![Uji POST Tanpa Login Halaman](screenshoots/foto26.png)
+
+![Uji POST Tanpa Login Network 401](screenshoots/foto32.png)
+
+### 12.4 Uji Validasi Input Tidak Valid (`400 Bad Request`)
+Pengiriman payload JSON dengan kolom wajib (`judul` dan `isi`) kosong ditolak oleh endpoint dengan HTTP status `400 Bad Request` dan pesan `Judul dan isi wajib diisi`.
+
+![Uji Validasi Input 400 Bad Request](screenshoots/foto27.png)
+
+### 12.5 Uji Tambah Artikel Valid Setelah Login (`201 Created`) & Bukti Database
+Setelah login, penambahan artikel baru melalui form Fetch API berhasil tanpa *reload* halaman (`201 Created`) dan data tercatat di tabel `artikel` pada phpMyAdmin.
+
+![Menambahkan Artikel 201 Created](screenshoots/foto28.png)
+
+![Database Tersimpan di phpMyAdmin](screenshoots/foto29.png)
+
+### 12.6 Pengayaan: Uji Edit (`PUT`) dan Hapus (`DELETE`) (`200 OK`)
+Pengujian pembaruan data artikel (`PUT`) dan penghapusan artikel (`DELETE`) secara asinkron melalui Fetch API dengan status respons `200 OK`.
+
+![Pengujian Edit Artikel PUT 200](screenshoots/foto30.png)
+
+![Pengujian Hapus Artikel DELETE 200](screenshoots/foto31.png)
+
+## 13. Kendala dan Solusi Praktikum 12
+- **Kendala 6 (`GET http://localhost/lab10_php_oop/assets/js/artikel-api.js net::ERR_ABORTED 404 Not Found`):** Terjadi karena terdapat spasi tersembunyi pada nama subfolder `js ` di dalam direktori `assets/` sehingga Apache tidak menemukan file JavaScript eksternal dan form sempat melakukan *submit* standar (`api-demo?`).  
+  **Solusi:** Menghapus folder `assets/js ` yang memiliki spasi tersembunyi melalui PowerShell, memastikan file berada di `assets/js/artikel-api.js`, lalu melakukan *hard reload* (`Ctrl + Shift + R`) di browser.
+- **Kendala 7 (Ketidaksesuaian nama kolom tabel `artikel` antara modul dan database):** Database `latihan_oop` menggunakan kolom `judul`, `kategori`, `status`, `tag`, dan `isi` (tanpa kolom `penulis`).  
+  **Solusi:** Menyesuaikan *prepared statement* pada method `insertArtikel()` dan `updateArtikel()` di `class/Database.php` serta field form di `module/artikel/api-demo.php` agar selaras dengan struktur tabel `artikel` yang sudah ada.
