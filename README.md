@@ -39,6 +39,12 @@ lab10_php_oop/
 ├── latihan3_db.php
 ├── pengayaan_produk.php
 ├── README.md
+├── api/
+│   ├── artikel.php
+│   └── artikel-list.php
+├── assets/
+│   └── js/
+│       └── artikel-api.js
 ├── class/
 │   ├── Auth.php
 │   ├── Database.php
@@ -48,6 +54,8 @@ lab10_php_oop/
 │   │   └── kelola.php
 │   ├── artikel/
 │   │   ├── index.php
+│   │   ├── api-demo.php
+│   │   ├── artikel-list.js
 │   │   ├── tambah.php
 │   │   ├── ubah.php
 │   │   └── hapus.php
@@ -64,6 +72,9 @@ lab10_php_oop/
 │       ├── ubah.php
 │       └── hapus.php
 ├── screenshoots/
+│   ├── foto1.png
+│   ├── foto33.png
+│   └── foto50.png
 └── template/
     ├── footer.php
     ├── header.php
@@ -295,3 +306,98 @@ Pengujian pembaruan data artikel (`PUT`) dan penghapusan artikel (`DELETE`) seca
   **Solusi:** Menghapus folder `assets/js ` yang memiliki spasi tersembunyi melalui PowerShell, memastikan file berada di `assets/js/artikel-api.js`, lalu melakukan *hard reload* (`Ctrl + Shift + R`) di browser.
 - **Kendala 7 (Ketidaksesuaian nama kolom tabel `artikel` antara modul dan database):** Database `latihan_oop` menggunakan kolom `judul`, `kategori`, `status`, `tag`, dan `isi` (tanpa kolom `penulis`).  
   **Solusi:** Menyesuaikan *prepared statement* pada method `insertArtikel()` dan `updateArtikel()` di `class/Database.php` serta field form di `module/artikel/api-demo.php` agar selaras dengan struktur tabel `artikel` yang sudah ada.
+
+---
+
+# Tambahan Praktikum 13: Pengujian Sistem dan Evaluasi Usability
+
+## 14. Dokumentasi Poin Pengujian
+Setiap poin berikut dilengkapi penjelasan singkat dan slot untuk menempatkan screenshot bukti pengujian dari folder `screenshoots/`.
+
+### Poin 1. Login valid
+**Penjelasan:** Memastikan pengguna dengan kredensial yang benar berhasil masuk dan diarahkan ke halaman utama aplikasi.
+
+![Bukti login valid](screenshoots/foto33.png)
+
+### Poin 2. Login tidak valid
+**Penjelasan:** Memastikan kredensial yang salah ditolak dan pengguna menerima pemberitahuan tanpa dapat masuk.
+
+![Bukti login tidak valid](screenshoots/foto34.png)
+
+### Poin 4. Validasi form
+**Penjelasan:** Memastikan kolom formulir memeriksa input wajib dan format yang benar sebelum data diproses atau disimpan.
+
+![Bukti validasi form](screenshoots/foto35.png)
+
+### Poin 5. Create artikel baru
+**Penjelasan:** Memastikan artikel dengan data valid dapat ditambahkan dan tersimpan sehingga tampil pada daftar artikel.
+
+![Bukti penambahan artikel](screenshoots/foto36.png)
+
+### Poin 6. Update artikel
+**Penjelasan:** Memastikan perubahan artikel tersimpan dan informasi terbaru ditampilkan dengan benar.
+
+![Bukti pembaruan artikel](screenshoots/foto37.png)
+
+### Poin 7. Menghapus
+**Penjelasan:** Memastikan artikel yang dipilih dapat dihapus dan tidak lagi muncul pada daftar setelah proses berhasil.
+
+![Bukti penghapusan artikel](screenshoots/foto38.png)
+
+### Poin 8. Api berhasil
+**Penjelasan:** Memastikan permintaan API yang valid menghasilkan respons sukses dan data sesuai format yang dibutuhkan aplikasi.
+
+![Bukti API berhasil](screenshoots/foto39.png)
+
+### Poin 9. Eror tanpa stuck
+**Penjelasan:** Memastikan kesalahan ditangani dengan wajar dan aplikasi tetap merespons, bukan berhenti atau macet.
+
+![Bukti penanganan error](screenshoots/foto40.png)
+
+### Poin 10. Maksimal 10 data
+**Penjelasan:** Memastikan daftar artikel menampilkan paling banyak 10 data pada setiap halaman sesuai batas pagination.
+
+![Bukti batas 10 data](screenshoots/foto41.png)
+
+### Poin 11. Pencarian cocok
+**Penjelasan:** Memastikan kata kunci yang cocok menampilkan artikel yang sesuai dengan hasil pencarian.
+
+![Bukti pencarian dengan hasil yang cocok](screenshoots/foto42.png)
+
+### Poin 12. Pencarian tidak cocok
+**Penjelasan:** Memastikan pencarian tanpa kecocokan menampilkan informasi bahwa data tidak ditemukan.
+
+![Bukti pencarian tanpa hasil](screenshoots/foto43.png)
+
+### Poin 13. Pencarian halaman terakhir
+**Penjelasan:** Memastikan pencarian tetap berjalan dengan benar saat pengguna berada di halaman terakhir pagination.
+
+![Bukti pencarian di halaman terakhir](screenshoots/foto44.png)
+
+### Poin 14. input kosong
+**Penjelasan:** Memastikan formulir atau pencarian tidak memproses input kosong dan memberikan arahan yang jelas kepada pengguna.
+
+![Bukti pengujian input kosong](screenshoots/foto45.png)
+
+### Poin 15. Request gagal
+**Penjelasan:** Memastikan kegagalan request ditangani dengan pesan yang sesuai dan tidak menampilkan hasil yang menyesatkan.
+
+![Bukti request gagal](screenshoots/foto46.png)
+
+### Poin 16. Debugging setelah 404
+**Penjelasan:** Menelusuri penyebab respons 404, seperti alamat endpoint atau rute yang keliru, dan memastikan akses kembali sesuai.
+
+![Bukti debugging 404](screenshoots/foto47.png)
+
+### Poin 17. Audit performa
+**Penjelasan:** Mengukur kecepatan dan penggunaan sumber daya aplikasi untuk menemukan bagian yang perlu dioptimalkan.
+
+![Hasil audit performa awal](screenshoots/foto48.png)
+
+### Poin 18. Audit performa setelah di optimalisasi
+**Penjelasan:** Membandingkan hasil audit setelah optimasi untuk memastikan performa membaik tanpa mengganggu fungsi aplikasi.
+
+![Hasil audit setelah optimasi](screenshoots/foto49.png)
+
+### Poin 19. Evaluasi Usability
+**Penjelasan:** Menilai kemudahan penggunaan melalui keberhasilan tugas, waktu penyelesaian, kesalahan, dan masukan responden.

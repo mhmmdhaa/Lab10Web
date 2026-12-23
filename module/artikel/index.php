@@ -1,7 +1,12 @@
-<?php
-$db = new Database();
-$articles = $db->getAllArtikel();
-?>
+<label for="keyword">Cari artikel</label>
+<input
+    type="search"
+    id="keyword"
+    placeholder="Ketik judul artikel..."
+    autocomplete="off"
+>
+<p id="status" aria-live="polite">Memuat data...</p>
+
 <h2>Daftar Artikel</h2>
 <a href="/lab10_php_oop/artikel/tambah" class="btn">+ Tambah Artikel</a>
 
@@ -17,24 +22,9 @@ $articles = $db->getAllArtikel();
             <th>Aksi</th>
         </tr>
     </thead>
-    <tbody>
-        <?php if (empty($articles)): ?>
-            <tr><td colspan="7">Belum ada data artikel.</td></tr>
-        <?php else: ?>
-            <?php $no = 1; foreach ($articles as $row): ?>
-            <tr>
-                <td><?= $no++ ?></td>
-                <td><?= htmlspecialchars($row['judul'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($row['kategori'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($row['status'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= htmlspecialchars($row['tag'], ENT_QUOTES, 'UTF-8') ?></td>
-                <td><?= nl2br(htmlspecialchars($row['isi'], ENT_QUOTES, 'UTF-8')) ?></td>
-                <td style="white-space:nowrap;">
-                    <a href="/lab10_php_oop/artikel/ubah?id=<?= (int)$row['id'] ?>" class="btn btn-warn">Ubah</a>
-                    <a href="/lab10_php_oop/artikel/hapus?id=<?= (int)$row['id'] ?>" class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus artikel ini?')">Hapus</a>
-                </td>
-            </tr>
-            <?php endforeach; ?>
-        <?php endif; ?>
-    </tbody>
+    <tbody id="article-list"></tbody>
 </table>
+
+<nav id="pagination" aria-label="Navigasi halaman"></nav>
+
+<script src="/lab10_php_oop/module/artikel/artikel-list.js" defer></script>
